@@ -23,6 +23,13 @@ public class FlatTopPyramidCreator implements IMeshCreator {
   public Mesh3D create() {
     Mesh3D mesh = new Mesh3D();
 
+    createVertices(mesh);
+    createFaces(mesh);
+
+    return mesh;
+  }
+
+  private void createVertices(Mesh3D mesh) {
     float top = halfExtent * topScale;
 
     mesh.addVertex(+top, -halfExtent, -top);
@@ -34,15 +41,15 @@ public class FlatTopPyramidCreator implements IMeshCreator {
     mesh.addVertex(+halfExtent, +halfExtent, +halfExtent);
     mesh.addVertex(-halfExtent, +halfExtent, +halfExtent);
     mesh.addVertex(-halfExtent, +halfExtent, -halfExtent);
+  }
 
+  private void createFaces(Mesh3D mesh) {
     mesh.addFace(3, 0, 1, 2); // top
     mesh.addFace(6, 5, 4, 7);
     mesh.addFace(1, 0, 4, 5);
     mesh.addFace(1, 5, 6, 2);
     mesh.addFace(6, 7, 3, 2);
     mesh.addFace(3, 7, 4, 0);
-
-    return mesh;
   }
 
   public float getHalfExtent() {
