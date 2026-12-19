@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 
 import math.Vector3f;
@@ -121,13 +122,22 @@ public class MeshTestUtil {
   }
 
   public static boolean normalsPointOutwards(Mesh3D mesh) {
-    Vector3f center = new Vector3f();
+    Objects.requireNonNull(mesh, "mesh must not be null");
+    if (mesh.getFaceCount() == 0) {
+      return true;
+    }
+
+    Vector3f meshCenter = MeshGeometryUtil.calculateMeshCenter(mesh);
+    Vector3f faceNormal = new Vector3f();
+    Vector3f faceCenter = new Vector3f();
+
     for (Face3D face : mesh.getFaces()) {
-      Vector3f faceNormal = MeshGeometryUtil.calculateFaceNormal(mesh, face);
-      Vector3f faceCenter = MeshGeometryUtil.calculateFaceCenter(mesh, face);
-      Vector3f a = faceCenter.subtract(center);
-      float dotProduct = faceNormal.dot(a);
-      if (dotProduct < 0) {
+      MeshGeometryUtil.calculateFaceNormal(mesh, face, faceNormal);
+      MeshGeometryUtil.calculateFaceCenter(mesh, face, faceCenter);
+      faceCenter.subtractLocal(meshCenter);
+
+      float dotProduct = faceNormal.dot(faceCenter);
+      if (!Float.isFinite(dotProduct) || dotProduct <= 0.0f) {
         return false;
       }
     }
