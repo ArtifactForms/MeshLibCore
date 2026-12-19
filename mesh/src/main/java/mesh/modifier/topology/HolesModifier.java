@@ -84,8 +84,7 @@ public class HolesModifier implements IMeshModifier, FaceModifier {
     if (canExitEarly(mesh)) {
       return mesh;
     }
-    Collection<Face3D> facesToModify = faces;
-    facesToModify = new ArrayList<Face3D>(mesh.getFaces());
+    Collection<Face3D> facesToModify = new ArrayList<Face3D>(faces);
     createExtrudeModifier().modify(mesh, facesToModify);
     return mesh;
   }
